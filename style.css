@@ -1,0 +1,306 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+	background: #f5f6fa;
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 15px;
+}
+.input-type span {
+	color: #0b5ed7;
+	/* darker blue */
+	font-weight: 600;
+}
+.accord {
+	grid-column: span 2;
+	margin-top: 10px;
+}
+.accordion {
+	margin-top: 20px;
+}
+
+.accordion-item {
+	border-bottom: 1px solid #f1f2f6;
+}
+
+.accordion-header {
+	width: 100%;
+	background: none;
+	border: none;
+	padding: 14px 5px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-weight: 600;
+	font-size: 14px;
+	cursor: pointer;
+	color: #2f3640;
+}
+
+.accordion-header span {
+	font-size: 18px;
+	transition: transform 0.3s ease;
+}
+
+.accordion-item.active .accordion-header span {
+	transform: rotate(45deg);
+}
+
+.accordion-content {
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height 0.3s ease;
+	font-size: 13px;
+	color: #636e72;
+}
+
+.accordion-content p {
+	padding-bottom: 14px;
+	padding-right:5px;
+	padding-left:5px;
+	line-height: 1.6;
+}
+/* Main container */
+.container {
+	max-width: 900px;
+	width: 100%;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 20px;
+}
+
+.container h2 {
+	grid-column: span 2;
+	text-align: center;
+	margin-bottom: 10px;
+	color: #2f3640;
+}
+button:focus-visible {
+	outline: 3px solid #0b5ed7;
+	outline-offset: 2px;
+}
+/* Card */
+.output-container {
+	background: #ffffff;
+	color: #212529;
+		/* dark neutral text */
+	padding: 25px;
+	border-radius: 14px;
+	/* box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); */
+}
+
+/* Form */
+.calculator-form {
+	width: 100%;
+}
+
+.input-type {
+	margin-bottom: 22px;
+}
+
+label {
+	display: flex;
+	justify-content: space-between;
+	font-weight: 600;
+	color: #353b48;
+	margin-bottom: 8px;
+	font-size: 14px;
+}
+
+label span {
+	color: #0097e6;
+	font-weight: bold;
+}
+
+/* Range slider */
+input[type='range'] {
+	width: 100%;
+	appearance: none;
+	height: 6px;
+	border-radius: 4px;
+	background: #dcdde1;
+	outline: none;
+	cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+	appearance: none;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #0097e6;
+}
+
+input[type='range']::-moz-range-thumb {
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #0097e6;
+}
+
+/* Buttons */
+.btn-group {
+	display: flex;
+	gap: 12px;
+	margin-top: 10px;
+}
+
+button {
+	flex: 1;
+	padding: 12px;
+	border-radius: 10px;
+	border: none;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: bold;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+#calculateBtn {
+	background: #0097e6;
+	color: #ffffff;
+}
+#calculateBtn:disabled {
+		background: #b2bec3;
+			cursor: not-allowed;
+			box-shadow: none;
+			transform: none;
+}
+
+#resetBtn {
+	background-color: #dc3545;
+	/* Bootstrap danger red */
+	color: #ffffff;
+}
+
+#resetBtn:hover {
+	background-color: #b02a37;
+}
+
+/* Results */
+.results {
+	margin-top: 20px;
+	padding-top: 15px;
+	border-top: 1px solid #f1f2f6;
+}
+
+.results p {
+	margin: 8px 0;
+	font-weight: 600;
+	color: #2f3640;
+	font-size: 14px;
+}
+
+/* Chart */
+.chart {
+	height: 260px;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.chart-card {
+	height: 320px;
+}
+
+.chart-card canvas {
+	width: 100% !important;
+	height: 100% !important;
+}
+.calculator-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 24px;
+}
+
+@media (max-width: 900px) {
+	.calculator-grid {
+		grid-template-columns: 1fr;
+	}
+}
+input[type="range"] {
+	accent-color: #2563eb;
+	/* modern blue */
+}
+.value {
+	font-weight: 600;
+	color: #2563eb;
+}
+.accordion-content {
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height 0.3s ease;
+}
+
+.accordion.active .accordion-content {
+	max-height: 200px;
+}
+/* =======================
+   TABLET
+======================= */
+@media (max-width: 992px) {
+	.container {
+		grid-template-columns: 1fr;
+	}
+
+	.container h2 {
+		grid-column: span 1;
+	}
+}
+
+/* =======================
+   MOBILE
+======================= */
+@media (max-width: 576px) {
+	.output-container {
+		padding: 18px;
+	}
+
+	label {
+		font-size: 13px;
+	}
+
+	button {
+		font-size: 13px;
+		padding: 10px;
+	}
+
+	.chart {
+		height: 220px;
+	}
+}
+
+/* =======================
+   VERY SMALL DEVICES
+======================= */
+@media (max-width: 360px) {
+	label {
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	label span {
+		align-self: flex-start;
+	}
+
+	.chart {
+		height: 200px;
+	}
+}
+@media (max-width: 992px) {
+	.accord {
+		grid-column: span 1;
+	}
+}

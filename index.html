@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description"
+        content="A responsive mortgage calculator that computes EMI, total payment, and interest with interactive charts." />
+    <title>Mortgage Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <main class="container">
+        <h2>Mortgage Calculator</h2>
+        <div class="output-container">
+            <form class="calculator-form">
+                <div class="input-type">
+                    <label for="loan">Loan Amount(₹): <span id="loanValue">50000</span></label>
+                    <input type="range" id="loan" min="10000" max="1000000" step="10000" value="50000" />
+                </div>
+                <!-- <input id="loan" type="number" placeholder="Enter loan amount" /> -->
+                <div class="input-type">
+                    <label for="rate">Annual Interest(%): <span id="rateValue">10</span></label>
+                    <input type="range" id="rate" min="1" max="20" step="0.1" value="10" />
+                    <!-- <input id="rate" type="number" placeholder="Enter annual interest (%)" /> -->
+                </div>
+                <div class="input-type">
+                    <label for="years">Loan Terms(Years): <span id="yearsValue">20</span></label>
+                    <input type="range" id="years" min="1" max="30" step="1" value="20" />
+                    <!-- <input id="years" type="number" placeholder="Enter loan term(Years)" /> -->
+                </div>
+                <div class="btn-group">
+                    <button id="calculateBtn" type="button">Calculate</button>
+                    <button id="resetBtn" type="button">Reset</button>
+                </div>
+
+                <div class="results">
+                    <p id="result"></p>
+                    <p id="totalPayment"></p>
+                    <p id="totalInterest"></p>
+                </div>
+
+            </form>
+        </div>
+        <div class="output-container">
+            <h2>Mortgage Calculation Chart</h2>
+            <div class="chart">
+                <canvas id="chart"></canvas>
+            </div>
+        </div>
+        <div class="output-container accord">
+            <div class="accordion">
+                <h2>FAQ</h2>
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false" aria-controls="emi-info">
+                        How EMI is calculated?
+                        <span>+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>
+                            EMI is calculated using the formula:
+                            <br />
+                            <strong>
+                                EMI = P × r × (1 + r)<sup>n</sup> / ((1 + r)<sup>n</sup> − 1)
+                            </strong>
+                            <br />
+                            where P = loan amount, r = monthly interest rate, n = total months.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false" aria-controls="emi-info">
+                        What affects your EMI?
+                        <span>+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>
+                            Loan amount, interest rate, and loan duration directly impact your EMI.
+                            Higher tenure reduces EMI but increases total interest.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" aria-expanded="false" aria-controls="emi-info">
+
+                        Principal vs Interest
+                        <span>+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>
+                            Early EMIs mostly pay interest. Over time, the principal component
+                            increases while interest reduces.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
